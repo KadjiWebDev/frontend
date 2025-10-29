@@ -1,29 +1,37 @@
-import { useState } from 'react';
-import WelcomeMessage from './hello';
-import GoodBye from './goodbye';
-import TextInput from './forms';
-import ModeToggle from './modeToggle'
-import ShowMessage from './showMessage'
-import Listing from './Listing'
+// App.jsx
+import { Routes, Route } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import Navbar from './components/NavBar/NavBar';
+import DashboardRoutes from './routes/DashboardRoutes.jsx';
+import LandingRoutes from './routes/LandingRoutes.jsx';
 
 function App() {
-    const [name, setName] = useState('');
-    const [date, setDate] = useState('');
-    const user = { name, date };
+  const [Logged, setLogged] = useState(false);
+  const bearer = localStorage.getItem('token');
 
-    return (
-        // <>
-        //     <Listing />
-        // </>
-        <>
-            <ModeToggle />
-            <ShowMessage />
-            <TextInput value={name} setValue={setName} type="text" />
-            <TextInput value={date} setValue={setDate} type="date" />
-            <WelcomeMessage user={user} />
-            <GoodBye />
-        </>
-    );
+  async function checkLog() {
+    const check = await fetch(import.meta.env.VITE_API_URL + "/api/auth/me", {
+      method: "GET",
+      headers: { 'Authorization': 'Bearer ' + bearer },
+    });
+    if (check.ok) {
+      setLogged(true);
+    } else setLogged(false);
+  }
+
+  useEffect(() => {
+    checkLog();
+  }, []);
+
+  return (
+    <>
+      <Navbar Logged={Logged} setLogged={setLogged} />
+      <Routes>
+        {LandingRoutes(setLogged)}
+        {DashboardRoutes(Logged)}
+      </Routes>
+    </>
+  );
 }
 
 export default App;

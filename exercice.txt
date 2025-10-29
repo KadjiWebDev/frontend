@@ -1,6 +1,0 @@
-1- Create 2 Functions in calculations.jsx: Multiply(n1,n2), Addition(n1,n2) 
-Create Calculate.jsx and do a list <ul> <li> that shows production and addition of two random numbers
-
-2- Create auth.jsx that shows the Login Page, [Use private CSS]
-
-3- Create a game, Generate a random Number, if this number is above 50 You are winner else You are loser

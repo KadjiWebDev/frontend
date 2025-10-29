@@ -1,0 +1,34 @@
+/* navbar.css */
+
+/* Customize brand style */
+.navbar-brand {
+    font-size: 1.5rem;
+    color: #2c3e50;
+    /* dark slate color */
+}
+
+/* Make the login/signup links look like buttons or more distinct links */
+.navbar .ms-auto a {
+    margin-left: 1rem;
+    text-decoration: none;
+    color: #007bff;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.navbar .ms-auto a:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Add responsive padding to container if needed */
+.navbar .container {
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+}
+
+/* Optional: tweak shadow or background color */
+.navbar {
+    background-color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}

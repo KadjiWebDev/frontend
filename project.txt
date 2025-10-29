@@ -1,0 +1,8 @@
+HTML :
+        1- Landing Page
+               I - Products Page
+              II - Login / Sign Up Page
+        2- Dashboard Page
+               I - Statistics Page
+              II - My Products
+             III - My Orders
